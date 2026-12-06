@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/tx
+       https://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <!-- Configure DataSource -->
+    <bean id="dataSource"
+          class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+
+        <property name="driverClassName"
+                  value="com.mysql.cj.jdbc.Driver"/>
+
+        <property name="url"
+                  value="jdbc:mysql://localhost:3306/library_db"/>
+
+        <property name="username" value="root"/>
+
+        <property name="password" value="root"/>
+
+    </bean>
+
+    <!-- Configure JdbcTemplate -->
+    <bean id="jdbcTemplate"
+          class="org.springframework.jdbc.core.JdbcTemplate">
+
+        <property name="dataSource" ref="dataSource"/>
+
+    </bean>
+
+    <!-- Configure Transaction Manager -->
+    <bean id="transactionManager"
+          class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+
+        <property name="dataSource" ref="dataSource"/>
+
+    </bean>
+
+    
+<bean id="bookDAO"
+      class="com.library.OnlineLibrarySystem.dao.BookDAO">
+    <property name="jdbcTemplate" ref="jdbcTemplate"/>
+</bean>
+    
+<bean id="bookService"
+      class="com.library.OnlineLibrarySystem.service.BookService">
+    <property name="bookDAO" ref="bookDAO"/>
+</bean>
+
+<bean id="issueDAO"
+      class="com.library.OnlineLibrarySystem.dao.IssueDAO">
+    <property name="jdbcTemplate" ref="jdbcTemplate"/>
+</bean>
+
+<bean id="issueService"
+      class="com.library.OnlineLibrarySystem.service.IssueService">
+    <property name="issueDAO" ref="issueDAO"/>
+    <property name="jdbcTemplate" ref="jdbcTemplate"/>
+</bean>
+
+<bean id="memberDAO"
+      class="com.library.OnlineLibrarySystem.dao.MemberDAO">
+    <property name="jdbcTemplate" ref="jdbcTemplate"/>
+</bean>
+
+<bean id="memberService"
+      class="com.library.OnlineLibrarySystem.service.MemberService">
+    <property name="memberDAO" ref="memberDAO"/>
+</bean>
+
+
+</beans>

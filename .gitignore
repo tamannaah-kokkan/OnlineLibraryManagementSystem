@@ -1,0 +1,21 @@
+
+# React
+node_modules/
+dist/
+
+# Spring Boot / Maven
+target/
+
+# IDE files
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+
+# Environment files
+.env
+
+# Compiled Java files
+bin/
+*.class
